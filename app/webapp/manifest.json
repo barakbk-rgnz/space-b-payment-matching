@@ -1,0 +1,66 @@
+{
+  "_version": "1.60.0",
+  "sap.app": {
+    "id": "spaceb.payments",
+    "type": "application",
+    "i18n": { "bundleUrl": "i18n/i18n.properties", "supportedLocales": [""], "fallbackLocale": "" },
+    "applicationVersion": { "version": "1.0.0" },
+    "title": "{{appTitle}}",
+    "description": "{{appDescription}}",
+    "dataSources": {
+      "tiles": { "uri": "/api/tile/", "type": "JSON" }
+    },
+    "crossNavigation": {
+      "inbounds": {
+        "red": {
+          "semanticObject": "IncomingPayment",
+          "action": "review",
+          "title": "{{tileRed}}",
+          "subTitle": "{{appTitle}}",
+          "icon": "sap-icon://alert",
+          "signature": { "parameters": {}, "additionalParameters": "allowed" },
+          "indicatorDataSource": { "dataSource": "tiles", "path": "red", "refresh": 300 }
+        },
+        "green": {
+          "semanticObject": "IncomingPayment",
+          "action": "display",
+          "title": "{{tileGreen}}",
+          "subTitle": "{{appTitle}}",
+          "icon": "sap-icon://accept",
+          "signature": { "parameters": {}, "additionalParameters": "allowed" },
+          "indicatorDataSource": { "dataSource": "tiles", "path": "green", "refresh": 300 }
+        }
+      }
+    }
+  },
+  "sap.ui": {
+    "technology": "UI5",
+    "deviceTypes": { "desktop": true, "tablet": true, "phone": true }
+  },
+  "sap.ui5": {
+    "dependencies": {
+      "minUI5Version": "1.120.0",
+      "libs": { "sap.ui.core": {}, "sap.m": {}, "sap.f": {}, "sap.ui.layout": {} }
+    },
+    "contentDensities": { "compact": true, "cozy": true },
+    "rootView": { "viewName": "spaceb.payments.view.App", "type": "XML", "id": "app" },
+    "models": {
+      "i18n": { "type": "sap.ui.model.resource.ResourceModel", "settings": { "bundleName": "spaceb.payments.i18n.i18n", "supportedLocales": [""], "fallbackLocale": "" } }
+    },
+    "routing": {
+      "config": { "routerClass": "sap.m.routing.Router", "type": "View", "viewType": "XML", "path": "spaceb.payments.view", "controlId": "nav", "controlAggregation": "pages", "async": true },
+      "routes": [
+        { "name": "home", "pattern": "", "target": "home" },
+        { "name": "list", "pattern": "payments:?query:", "target": "list" },
+        { "name": "payment", "pattern": "payment/{id}", "target": "payment" },
+        { "name": "memory", "pattern": "memory", "target": "memory" }
+      ],
+      "targets": {
+        "home": { "id": "home", "name": "Home", "level": 1 },
+        "list": { "id": "list", "name": "List", "level": 2 },
+        "memory": { "id": "memory", "name": "Memory", "level": 2 },
+        "payment": { "id": "payment", "name": "Payment", "level": 3 }
+      }
+    }
+  }
+}

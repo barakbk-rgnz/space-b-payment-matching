@@ -1,0 +1,82 @@
+<mvc:View controllerName="spaceb.payments.controller.Payment" xmlns:mvc="sap.ui.core.mvc" xmlns="sap.m" xmlns:core="sap.ui.core" xmlns:l="sap.ui.layout">
+  <Page id="page" title="Payment {/line_id}" showNavButton="true" navButtonPress=".onBack">
+    <VBox class="sapUiResponsiveMargin">
+      <ObjectHeader title="{/payer_name}" number="{path: '/amount', formatter: '.format.money'}" numberUnit="{/currency}" responsive="true" backgroundDesign="Translucent">
+        <attributes>
+          <ObjectAttribute title="Payment text" text="{= ${/remittance} || 'none' }"/>
+          <ObjectAttribute title="Bank account" text="{= ${/payer_iban} || 'not given by the bank' }"/>
+          <ObjectAttribute title="Date" text="{/booking_date}"/>
+        </attributes>
+        <statuses><ObjectStatus icon="sap-icon://flag" text="{path: '/flag', formatter: '.format.flagText'}" state="{path: '/flag', formatter: '.format.flagState'}"/><ObjectStatus text="{path: '/matched_by', formatter: '.format.how'}"/></statuses>
+      </ObjectHeader>
+
+      <Panel headerText="Why this flag" class="sapUiSmallMarginTop">
+        <List items="{path: '/reasons', templateShareable: false}" showSeparators="None"><CustomListItem><Text text="{}" class="sapUiTinyMarginTopBottom"/></CustomListItem></List>
+      </Panel>
+
+      <VBox visible="{= ${/flag} === 'red' }">
+        <OverflowToolbar class="sapUiSmallMarginTop">
+          <Title text="Suggestions"/>
+          <ToolbarSpacer/>
+          <Button text="Ask Claude" icon="sap-icon://ai" visible="{/aiOn}" press=".onAi"/>
+          <Button text="Match by hand" press=".onManual"/>
+          <Button text="Not a customer" press=".onNotCustomer"/>
+        </OverflowToolbar>
+        <Panel visible="{= !!${/suggestion} }" headerText="{= ${/suggestion/choice} ? 'Claude would pick suggestion ' + ${/suggestion/choice} : 'Claude is not convinced by any suggestion' }">
+          <Text text="{/suggestion/reason}"/>
+          <Button text="Draft a question to the customer" icon="sap-icon://email" press=".onMail" class="sapUiTinyMarginTop"/>
+        </Panel>
+        <MessageStrip text="Nothing in the ledger explains this payment. Match it by hand, or mark it as not a customer." visible="{= !${/proposals/length} }" showIcon="true"/>
+        <VBox items="{path: '/proposals', templateShareable: false}" renderType="Bare">
+          <Panel class="sapUiTinyMarginBottom">
+            <headerToolbar>
+              <OverflowToolbar style="Clear">
+                <Title text="{rank}. {customer_names}" level="H4"/>
+                <ToolbarSpacer/>
+                <Button text="Accept and push to SAP" type="{= ${best} ? 'Emphasized' : 'Default' }" press=".onAccept"/>
+              </OverflowToolbar>
+            </headerToolbar>
+            <Text text="{whyText}" class="sapUiSmallMarginBottom" renderWhitespace="true"/>
+            <Table items="{path: 'rows', templateShareable: false}">
+              <columns>
+                <Column><Text text="Invoice"/></Column>
+                <Column minScreenWidth="Tablet" demandPopin="true"><Text text="Products"/></Column>
+                <Column width="7rem" minScreenWidth="Tablet"><Text text="Due"/></Column>
+                <Column width="8rem" hAlign="End" minScreenWidth="Tablet" demandPopin="true"><Text text="Open"/></Column>
+                <Column width="9rem" hAlign="End"><Text text="Will be paid"/></Column>
+              </columns>
+              <ColumnListItem>
+                <ObjectIdentifier title="{invoice_no}" text="{= ${kind} === 'CREDIT_MEMO' ? 'Credit memo' : ${po_number} }"/>
+                <Text text="{products}"/><Text text="{due_on}"/>
+                <ObjectNumber number="{path: 'open_amount', formatter: '.format.money'}" emphasized="false"/>
+                <VBox alignItems="End"><ObjectNumber number="{path: 'cash', formatter: '.format.money'}"/><Text visible="{= ${writeoff} > 0 }" text="plus {path: 'writeoff', formatter: '.format.money'} {path: 'reason', formatter: '.format.writeoff'}"/></VBox>
+              </ColumnListItem>
+            </Table>
+          </Panel>
+        </VBox>
+      </VBox>
+
+      <Panel visible="{= ${/postings/length} > 0 }" class="sapUiSmallMarginTop">
+        <headerToolbar><OverflowToolbar style="Clear"><Title text="Posted to"/><ToolbarSpacer/><Button text="Undo match" type="Reject" visible="{/live}" press=".onReverse"/></OverflowToolbar></headerToolbar>
+        <Table items="{path: '/postings', templateShareable: false}">
+          <columns><Column><Text text="Customer"/></Column><Column><Text text="Invoice"/></Column><Column hAlign="End"><Text text="Paid"/></Column><Column hAlign="End" minScreenWidth="Tablet" demandPopin="true"><Text text="Written off"/></Column></columns>
+          <ColumnListItem><Text text="{customer_name}"/><ObjectIdentifier title="{invoice_no}" text="{= ${reversal} ? 'reversal' : '' }"/><ObjectNumber number="{path: 'cash', formatter: '.format.money'}"/>
+            <Text text="{= ${writeoff} ? ${path: 'writeoff', formatter: '.format.money'} + ' ' + ${path: 'writeoff_reason', formatter: '.format.writeoff'} : '' }"/></ColumnListItem>
+        </Table>
+      </Panel>
+
+      <Panel headerText="Updates to SAP" visible="{= ${/sap/length} > 0 }" class="sapUiSmallMarginTop">
+        <List items="{path: '/sap', templateShareable: false}">
+          <ObjectListItem title="{= ${sap_document} ? 'Clearing document ' + ${sap_document} : ${type} === 'REVERSE' ? 'Reversal' : 'Clearing' }">
+            <firstStatus><ObjectStatus text="{path: 'status', formatter: '.format.sapText'}" state="{path: 'status', formatter: '.format.sapState'}"/></firstStatus>
+            <attributes><ObjectAttribute text="Message {message_id}"/><ObjectAttribute text="{last_error}"/></attributes>
+          </ObjectListItem>
+        </List>
+      </Panel>
+
+      <Panel headerText="History" class="sapUiSmallMarginTop">
+        <List items="{path: '/history', templateShareable: false}"><StandardListItem title="{path: 'action', formatter: '.format.action'}" description="{when}" info="{actor}"/></List>
+      </Panel>
+    </VBox>
+  </Page>
+</mvc:View>

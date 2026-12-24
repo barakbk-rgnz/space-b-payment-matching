@@ -1,0 +1,35 @@
+<mvc:View controllerName="spaceb.payments.controller.List" xmlns:mvc="sap.ui.core.mvc" xmlns="sap.m" xmlns:core="sap.ui.core">
+  <Page title="{/title}" showNavButton="true" navButtonPress=".onHome">
+    <subHeader>
+      <OverflowToolbar>
+        <SegmentedButton selectedKey="{/flag}" selectionChange=".onFlag">
+          <items><SegmentedButtonItem key="red" text="Red"/><SegmentedButtonItem key="green" text="Green"/><SegmentedButtonItem key="all" text="All"/></items>
+        </SegmentedButton>
+        <Text text="{/filter}"/>
+        <ToolbarSpacer/>
+        <SearchField width="18rem" value="{path: '/q', mode: 'OneWay'}" placeholder="Payer, invoice, text" search=".onSearch"/>
+      </OverflowToolbar>
+    </subHeader>
+    <Table items="{path: '/payments', templateShareable: false}" growing="true" growingThreshold="40" sticky="ColumnHeaders" noDataText="No payments here" class="sapUiResponsiveContentPadding">
+      <headerToolbar><Toolbar><Title text="{/shown} of {/total}"/></Toolbar></headerToolbar>
+      <columns>
+        <Column width="3rem"/>
+        <Column width="7rem" minScreenWidth="Tablet" demandPopin="false"><Text text="Date"/></Column>
+        <Column><Text text="Paid by"/></Column>
+        <Column minScreenWidth="Tablet" demandPopin="true"><Text text="Customer"/></Column>
+        <Column minScreenWidth="Desktop" demandPopin="true"><Text text="Why"/></Column>
+        <Column width="10rem" minScreenWidth="Desktop" demandPopin="true"><Text text="SAP"/></Column>
+        <Column width="9rem" hAlign="End"><Text text="Amount"/></Column>
+      </columns>
+      <ColumnListItem type="Navigation" press=".onOpen" vAlign="Middle">
+        <core:Icon src="{path: 'flag', formatter: '.format.flagIcon'}" color="{= ${flag} === 'red' ? 'Negative' : ${flag} === 'green' ? 'Positive' : 'Neutral' }" tooltip="{path: 'flag', formatter: '.format.flagText'}"/>
+        <Text text="{booking_date}"/>
+        <ObjectIdentifier title="{payer_name}" text="{remittance}"/>
+        <ObjectIdentifier title="{customer}" text="{= ${flag} === 'red' ? (${customer} ? 'suggested' : '') : ${path: 'invoices', formatter: '.format.list'} }"/>
+        <Text text="{= ${flag} === 'red' ? ${reason} : ${path: 'matched_by', formatter: '.format.how'} }"/>
+        <ObjectStatus text="{path: 'sap_status', formatter: '.format.sapText'}" state="{path: 'sap_status', formatter: '.format.sapState'}"/>
+        <ObjectNumber number="{path: 'amount', formatter: '.format.money'}" unit="{currency}"/>
+      </ColumnListItem>
+    </Table>
+  </Page>
+</mvc:View>

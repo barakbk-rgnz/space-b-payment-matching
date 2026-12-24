@@ -1,0 +1,10 @@
+<mvc:View controllerName="spaceb.payments.controller.App" xmlns:mvc="sap.ui.core.mvc" xmlns="sap.m" xmlns:f="sap.f" displayBlock="true" height="100%">
+  <Page showHeader="false" enableScrolling="false">
+    <content>
+      <VBox height="100%" renderType="Bare" fitContainer="true">
+        <f:ShellBar title="Space B" secondTitle="Accounts Receivable" homeIcon="./logo.svg" homeIconTooltip="Home" homeIconPressed=".onHome"/>
+        <NavContainer id="nav" height="calc(100% - 3.25rem)"/>
+      </VBox>
+    </content>
+  </Page>
+</mvc:View>

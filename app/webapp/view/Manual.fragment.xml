@@ -1,0 +1,16 @@
+<core:FragmentDefinition xmlns="sap.m" xmlns:core="sap.ui.core">
+  <Dialog title="Match by hand" contentWidth="44rem" contentHeight="30rem" stretch="{= ${device>/system/phone} === true }" class="sapUiContentPadding">
+    <VBox>
+      <Label text="Customer" labelFor="find"/>
+      <Input id="find" width="100%" placeholder="Type at least two letters" showSuggestion="true" startSuggestion="2" filterSuggests="false" suggest=".onSuggest" suggestionItemSelected=".onPicked"
+        suggestionItems="{path: '/manual/customers', templateShareable: false}"><suggestionItems><core:Item key="{customer}" text="{name}"/></suggestionItems></Input>
+      <Table id="items" mode="MultiSelect" items="{path: '/manual/items', templateShareable: false}" selectionChange=".onTick" noDataText="Choose a customer to see open invoices" class="sapUiSmallMarginTop">
+        <columns><Column><Text text="Open item"/></Column><Column width="7rem"><Text text="Due"/></Column><Column width="9rem" hAlign="End"><Text text="Open"/></Column></columns>
+        <ColumnListItem><ObjectIdentifier title="{invoice_no}" text="{= ${kind} === 'CREDIT_MEMO' ? 'Credit memo' : ${po_number} }"/><Text text="{due_on}"/><ObjectNumber number="{path: 'open_amount', formatter: '.format.money'}"/></ColumnListItem>
+      </Table>
+    </VBox>
+    <beginButton><Button text="Match and push to SAP" type="Emphasized" enabled="{= !!${/manual/customer} }" press=".onManualPost"/></beginButton>
+    <endButton><Button text="Cancel" press=".onManualClose"/></endButton>
+    <subHeader><Toolbar><Text text="{= ${/manual/left} === 0 ? 'Adds up exactly' : ${/manual/left} > 0 ? 'Left over, goes on account:' : 'Short, last invoice stays partly open:' }"/><ObjectNumber number="{path: '/manual/left', formatter: '.format.money'}" unit="{/currency}" state="{= ${/manual/left} === 0 ? 'Success' : 'Warning' }"/></Toolbar></subHeader>
+  </Dialog>
+</core:FragmentDefinition>

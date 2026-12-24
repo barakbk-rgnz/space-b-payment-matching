@@ -1,0 +1,11 @@
+<mvc:View controllerName="spaceb.payments.controller.Memory" xmlns:mvc="sap.ui.core.mvc" xmlns="sap.m">
+  <Page title="Learned payers" showNavButton="true" navButtonPress=".onHome">
+    <Table items="{path: '/rows', templateShareable: false}" growing="true" growingThreshold="40" sticky="ColumnHeaders" noDataText="Nothing learned yet" class="sapUiResponsiveContentPadding">
+      <columns>
+        <Column><Text text="When this account pays"/></Column><Column><Text text="it is for"/></Column>
+        <Column minScreenWidth="Tablet" demandPopin="true"><Text text="Learned"/></Column><Column width="8rem" minScreenWidth="Tablet" demandPopin="true"><Text text="Matches since"/></Column><Column width="6rem"/>
+      </columns>
+      <ColumnListItem vAlign="Middle"><ObjectIdentifier title="{payer_name}" text="{iban}"/><Text text="{customer_name}"/><Link text="{confirmed_on} by {confirmed_by}" press=".onSource"/><ObjectNumber number="{used}"/><Button text="Forget" type="Transparent" press=".onForget"/></ColumnListItem>
+    </Table>
+  </Page>
+</mvc:View>

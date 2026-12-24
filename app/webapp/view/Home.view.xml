@@ -1,0 +1,85 @@
+<mvc:View controllerName="spaceb.payments.controller.Home" xmlns:mvc="sap.ui.core.mvc" xmlns="sap.m" xmlns:f="sap.f" xmlns:card="sap.f.cards" xmlns:core="sap.ui.core" xmlns:app="http://schemas.sap.com/sapui5/extension/sap.ui.core.CustomData/1">
+  <Page showHeader="false" backgroundDesign="Standard">
+    <content>
+      <VBox class="sapUiResponsiveMargin" renderType="Bare">
+        <Toolbar design="Transparent" style="Clear" class="sapUiSmallMarginBottom">
+          <Title text="My Home" titleStyle="H3" level="H1"/>
+          <ToolbarSpacer/>
+          <Label text="Period" labelFor="month"/>
+          <Select id="month" selectedKey="{/month}" items="{path: '/periods', templateShareable: false}" change=".onMonth"><core:Item key="{key}" text="{text}"/></Select>
+        </Toolbar>
+
+        <FlexBox wrap="Wrap" renderType="Bare" class="sapUiSmallMarginBottom">
+          <GenericTile class="sapUiTinyMarginEnd sapUiTinyMarginBottom" header="Payments to check" subheader="{path: '/flags/red/amounts', formatter: '.format.amounts'}" press=".onRed">
+            <TileContent footer="Red flags"><NumericContent value="{/flags/red/count}" valueColor="Error" icon="sap-icon://flag" withMargin="false" truncateValueTo="6"/></TileContent>
+          </GenericTile>
+          <GenericTile class="sapUiTinyMarginEnd sapUiTinyMarginBottom" header="Payments matched" subheader="{path: '/flags/green/amounts', formatter: '.format.amounts'}" press=".onGreen">
+            <TileContent footer="Green flags"><NumericContent value="{/flags/green/count}" valueColor="Good" icon="sap-icon://flag" withMargin="false" truncateValueTo="6"/></TileContent>
+          </GenericTile>
+          <GenericTile class="sapUiTinyMarginEnd sapUiTinyMarginBottom" header="Learned payers" subheader="Your past decisions" press=".onMemory">
+            <TileContent footer="Bank accounts"><NumericContent value="{/memory}" icon="sap-icon://learning-assistant" withMargin="false" truncateValueTo="6"/></TileContent>
+          </GenericTile>
+          <GenericTile class="sapUiTinyMarginBottom" header="Manual steps in SAP" subheader="Not automated" press=".onSap" app:sap="HELD">
+            <TileContent footer="On hold"><NumericContent value="{/push/held}" valueColor="Critical" icon="sap-icon://wrench" withMargin="false" truncateValueTo="6"/></TileContent>
+          </GenericTile>
+        </FlexBox>
+
+        <f:GridContainer>
+          <f:layout><f:GridContainerSettings rowSize="5rem" columnSize="5rem" gap="1rem"/></f:layout>
+          <f:layoutS><f:GridContainerSettings columns="4" rowSize="5rem" columnSize="4.75rem" gap="0.5rem"/></f:layoutS>
+          <f:layoutXS><f:GridContainerSettings columns="4" rowSize="5rem" columnSize="4.75rem" gap="0.5rem"/></f:layoutXS>
+          <f:Card>
+            <f:layoutData><f:GridContainerItemLayoutData columns="4" minRows="2"/></f:layoutData>
+            <f:header><card:Header title="Why red" subtitle="What needs you, biggest first" iconSrc="sap-icon://alert"/></f:header>
+            <f:content>
+              <List items="{path: '/red_by', templateShareable: false}" showSeparators="Inner" noDataText="Nothing to check. Go get a coffee.">
+                <StandardListItem type="Navigation" press=".onReason" title="{reason}" info="{count}" infoState="Error"/>
+              </List>
+            </f:content>
+          </f:Card>
+          <f:Card>
+            <f:layoutData><f:GridContainerItemLayoutData columns="4" minRows="2"/></f:layoutData>
+            <f:header><card:Header title="Why green" subtitle="How each match was found" iconSrc="sap-icon://accept"/></f:header>
+            <f:content>
+              <List showSeparators="Inner">
+                <StandardListItem type="Navigation" press=".onHow" app:by="ID" title="By ID" description="Number, amount and payer agree" icon="sap-icon://number-sign" info="{/green/id}" infoState="Success"/>
+                <StandardListItem type="Navigation" press=".onHow" app:by="ACCOUNT" title="By account name" description="Found through who paid" icon="sap-icon://customer" info="{/green/account}" infoState="Success"/>
+                <StandardListItem type="Navigation" press=".onHow" app:by="MEMORY" title="From memory" description="Payer learned earlier" icon="sap-icon://learning-assistant" info="{/green/memory}" infoState="Success"/>
+                <StandardListItem type="Navigation" press=".onHow" app:by="PERSON" title="By accountant" description="Confirmed by a person" icon="sap-icon://employee-approvals" info="{/green/person}" infoState="Success"/>
+              </List>
+            </f:content>
+          </f:Card>
+          <f:Card>
+            <f:layoutData><f:GridContainerItemLayoutData columns="4" minRows="2"/></f:layoutData>
+            <f:header><card:Header title="Updates to SAP" subtitle="Journal Entry Clearing" iconSrc="sap-icon://upload-to-cloud"/></f:header>
+            <f:content>
+              <VBox renderType="Bare" width="100%">
+                <List showSeparators="Inner" width="100%">
+                  <StandardListItem type="Navigation" press=".onSap" app:sap="BOOKED" title="Booked in SAP" info="{/push/booked}" infoState="Success"/>
+                  <StandardListItem type="Navigation" press=".onSap" app:sap="PENDING" title="Waiting" info="{/push/waiting}" infoState="Information"/>
+                  <StandardListItem type="Navigation" press=".onSap" app:sap="HELD" title="Manual step in SAP" info="{/push/held}" infoState="Warning"/>
+                  <StandardListItem type="Navigation" press=".onSap" app:sap="REJECTED" title="Rejected" info="{/push/rejected}" infoState="Error"/>
+                </List>
+                <Button text="Send waiting updates" type="Emphasized" enabled="{= ${/push/waiting} > 0 }" press=".onPush" class="sapUiSmallMargin"/>
+              </VBox>
+            </f:content>
+          </f:Card>
+          <f:Card>
+            <f:layoutData><f:GridContainerItemLayoutData columns="4" minRows="2"/></f:layoutData>
+            <f:header><card:Header title="Matched without a person" subtitle="Share of payments per month" iconSrc="sap-icon://line-chart-time-axis"/></f:header>
+            <f:content>
+              <List items="{path: '/months', templateShareable: false}" showSeparators="None">
+                <CustomListItem>
+                  <VBox class="sapUiSmallMarginBeginEnd sapUiTinyMarginTopBottom">
+                    <HBox justifyContent="SpaceBetween"><Text text="{label}"/><Text text="{automatic} of {payments}"/></HBox>
+                    <ProgressIndicator percentValue="{percent}" displayValue="{percent}%" state="Success" displayAnimation="false"/>
+                  </VBox>
+                </CustomListItem>
+              </List>
+            </f:content>
+          </f:Card>
+        </f:GridContainer>
+      </VBox>
+    </content>
+  </Page>
+</mvc:View>
