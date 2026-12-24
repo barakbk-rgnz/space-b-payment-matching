@@ -6,7 +6,7 @@ This is a Fiori app beside SAP that does the clear cases, asks about the rest, l
 
 **[Live demo](https://space-b-payments-vplt.onrender.com)** (access key on request, first load takes about a minute) · Runs on Render, with Postgres on Neon
 
-![Home page](docs/img/home.png)
+![Accepting a red payment and seeing it booked in SAP](docs/img/demo.gif)
 
 ## What it does
 
@@ -18,6 +18,12 @@ This is a Fiori app beside SAP that does the clear cases, asks about the rest, l
 | 🔴 **Unclear** | Red flag with the reason in plain words and ranked suggestions. One click to accept |
 | ⬆️ **SAP** | Decisions go to SAP as *Journal Entry - Clearing*. SAP's document number is read back and shown |
 | 🏠 **Home page** | Green and red totals, why, and drill down to a single payment and its full history |
+
+## What happens to the four hours?
+
+My estimate is **about half an hour**. At 30 payments a day, four hours is 8 minutes each. With the measured rates below, about 20 payments need no work, 8 need a one-minute check of the first suggestion, and 2 still take the full 8 minutes. The payment count and the one minute are assumptions. The first morning with the accountant would replace them with real ones.
+
+![Home page](docs/img/home.png)
 
 ## Does it hold?
 
@@ -56,10 +62,10 @@ Needs Python 3.11+ and Docker (or any Postgres).
 
 ```bash
 make install db demo      # then open http://127.0.0.1:8000, access key: demo
-make test                 # 76 tests, needs the database
+make test                 # 78 tests, needs the database
 ```
 
-Things to try: open a red payment and accept it, watch it get a SAP document number, undo it, and look at *Learned payers*. The API is documented at `/docs`.
+Things to try: open a red payment and accept it, watch it get a SAP document number, undo it, and look at *Learned payers*. The API is documented at `/docs`, where *Authorize* takes the same access key.
 
 ## How it works
 
