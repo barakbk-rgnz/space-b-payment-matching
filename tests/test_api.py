@@ -59,3 +59,12 @@ def test_statement_upload_matches_and_is_idempotent(http, con, data):
 @pytest.mark.parametrize("path", ["/api/payments/' OR 1=1 --", "/api/payments?month=2026-13", "/api/payments?flag=blue"])
 def test_nonsense_is_refused(http, path):
     assert http.get(path, headers=DANA).status_code in (404, 422)
+
+
+def test_example_settings_work_when_a_shell_reads_them():
+    """`make demo` sources this file. An unquoted space once stopped the server from starting."""
+    import subprocess
+    from pathlib import Path
+    root = Path(__file__).resolve().parents[1]
+    r = subprocess.run(["sh", "-ec", "set -a; . ./.env.example; printf %s \"$API_KEYS\""], cwd=root, capture_output=True, text=True)
+    assert (r.returncode, r.stdout, r.stderr) == (0, "demo:Dana Weiss", "")

@@ -4,6 +4,8 @@ Space B sells spaceship parts. Every day an accountant opens the bank statement 
 
 This is a Fiori app beside SAP that does the clear cases, asks about the rest, learns from the answers, and books the result in SAP.
 
+**[Live demo](https://space-b-payments-vplt.onrender.com)** (access key on request, first load takes about a minute) · Runs on Render, with Postgres on Neon
+
 ![Home page](docs/img/home.png)
 
 ## What it does
@@ -54,7 +56,7 @@ Needs Python 3.11+ and Docker (or any Postgres).
 
 ```bash
 make install db demo      # then open http://127.0.0.1:8000, access key: demo
-make test                 # 75 tests, needs the database
+make test                 # 76 tests, needs the database
 ```
 
 Things to try: open a red payment and accept it, watch it get a SAP document number, undo it, and look at *Learned payers*. The API is documented at `/docs`.

@@ -13,7 +13,11 @@ SAMPLE = Path("data/sample")
 
 def _simulator(data: Path):
     """SAP and Salesforce clients wired to the simulator inside this process, no network needed."""
-    from fastapi.testclient import TestClient
+    import warnings
+
+    with warnings.catch_warnings():
+        warnings.simplefilter("ignore")                   # a notice for test authors, noise in a demo
+        from fastapi.testclient import TestClient
 
     from .integrations.salesforce import Salesforce
     from .integrations.sap import Sap
