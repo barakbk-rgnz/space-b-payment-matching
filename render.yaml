@@ -1,0 +1,24 @@
+# Render Blueprint: API, Fiori app and SAP/Salesforce simulator in one free web service.
+# The database is a free Neon Postgres in the same region.
+services:
+  - type: web
+    name: space-b-payments
+    runtime: python
+    plan: free
+    region: frankfurt
+    buildCommand: pip install -e .
+    startCommand: python -m cashapp serve --host 0.0.0.0 --seed-if-empty
+    healthCheckPath: /healthz
+    envVars:
+      - { key: PYTHON_VERSION, value: 3.13.5 }
+      - { key: DATABASE_URL, sync: false }        # Neon, direct connection (host without "-pooler")
+      - { key: GUEST_KEY, generateValue: true }   # hand this to the person you demo to
+      - { key: GUEST_NAME, value: Guest reviewer }
+      - { key: PORT, value: 10000 }
+      - { key: WITH_SIMULATOR, value: 1 }
+      - { key: SAP_URL, value: "http://127.0.0.1:10000/sim" }
+      - { key: SAP_USER, value: SPACEB_API }
+      - { key: SAP_PASSWORD, value: mock-only }   # simulator only
+      - { key: SALESFORCE_URL, value: "http://127.0.0.1:10000/sim" }
+      - { key: SALESFORCE_CLIENT_ID, value: mock-client }
+      - { key: SALESFORCE_CLIENT_SECRET, value: mock-secret }
