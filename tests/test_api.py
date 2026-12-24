@@ -25,6 +25,17 @@ def test_every_data_endpoint_needs_a_key(http):
                 assert r.status_code == 401, (m, path)
 
 
+def test_api_docs_offer_a_place_for_the_key(http):
+    spec = http.get("/openapi.json").json()
+    assert spec["components"]["securitySchemes"]["HTTPBearer"]["scheme"] == "bearer"
+    assert all(op.get("security") for path, ops in spec["paths"].items() if path.startswith("/api") for op in ops.values())
+
+
+def test_strangers_never_reach_the_database(http, monkeypatch):
+    monkeypatch.setattr(db, "connect", lambda *a: pytest.fail("opened a connection"))
+    assert http.get("/api/summary").status_code == 401
+
+
 def test_from_red_to_green_and_back(http, small):
     i = small.invoice(ME, "90000001", 100_00)
     line = small.pay(100_00, "", "UNKNOWN GMBH", "XX1").id

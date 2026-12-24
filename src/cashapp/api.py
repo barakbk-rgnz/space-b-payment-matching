@@ -9,8 +9,9 @@ from pathlib import Path
 from typing import Annotated, Literal
 
 import psycopg
-from fastapi import BackgroundTasks, Depends, FastAPI, Header, HTTPException, Query, Request
+from fastapi import BackgroundTasks, Depends, FastAPI, HTTPException, Query, Request
 from fastapi.responses import JSONResponse, RedirectResponse
+from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 from fastapi.staticfiles import StaticFiles
 from psycopg import Connection
 from pydantic import BaseModel, Field
@@ -50,23 +51,27 @@ if os.environ.get("WITH_SIMULATOR") == "1":               # demo hosting: SAP an
     app.mount("/sim", from_env())
 
 
-def con():
+bearer = HTTPBearer(auto_error=False, description="The access key you were given")
+
+
+def user(given: Annotated[HTTPAuthorizationCredentials | None, Depends(bearer)]) -> str:
+    key_given = given.credentials.encode() if given else b""
+    name = None
+    for key, who in _keys().items():                      # look at every key, so timing says nothing
+        if hmac.compare_digest(key.encode(), key_given):
+            name = who
+    if not name:
+        raise HTTPException(401, "Access key missing or wrong", headers={"WWW-Authenticate": "Bearer"})
+    return name
+
+
+def con(_: Annotated[str, Depends(user)]):
+    """Depends on `user`, so strangers never open a database connection."""
     c = db.connect()
     try:
         yield c
     finally:
         c.close()
-
-
-def user(authorization: Annotated[str, Header()] = "") -> str:
-    given = authorization.removeprefix("Bearer ").strip().encode()
-    name = None
-    for key, who in _keys().items():                      # look at every key, so timing says nothing
-        if hmac.compare_digest(key.encode(), given):
-            name = who
-    if not name:
-        raise HTTPException(401, "Access key missing or wrong", headers={"WWW-Authenticate": "Bearer"})
-    return name
 
 
 Con = Annotated[Connection, Depends(con)]

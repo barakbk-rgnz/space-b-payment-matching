@@ -164,90 +164,21 @@ def exact_sets(items: list[Item], target: int, day: date, limit: int = 6, max_si
 
 # ------------------------------------------------------------- proposals
 def propose(book: Book, line: Line) -> tuple[list[Proposal], References, list[str]]:
-    p = book.policy
+    """Ranked explanations for one payment, plus warnings that stop automatic posting."""
     who = Identity(book, line)
     live = {i.number: i for i in book.items.values() if i.company == line.company and i.currency == line.currency and i.posted <= line.day}
     refs = read_references(line.text, set(live), {i.po for i in live.values() if i.po})
     quoted = [live[n] for n in refs.exact] + [i for po in refs.po for i in book.by_po[(line.company, po)] if i.number in live]
     quoted = list({i.id: i for i in quoted}.values())
-    paid_already = [i for i in quoted if i.open == 0]
+    flags = _warnings(book, line, who, live, refs, quoted)
     quoted = [i for i in quoted if i.open]
-    flags: list[str] = []
-    out: list[Proposal] = []
 
-    def pool(customers: set[str]) -> list[Item]:
-        return [i for c in sorted(customers) for i in book.by_customer[c] if i.open and i.number in live]
-
-    if paid_already:
-        flags.append("Quotes " + ", ".join(i.number for i in paid_already) + ", which is already paid. Possible duplicate payment.")
-    elsewhere = [n for n in read_references(line.text, book.numbers[line.company] - set(live), set()).exact]
-    if elsewhere:
-        flags.append("Quotes " + ", ".join(elsewhere) + ", which is not an open invoice in this currency and period")
-    if refs.unresolved:
-        flags.append("Part of the reference could not be read: " + ", ".join(refs.unresolved))
-
-    strangers = {i.customer for i in quoted} - who.payers - who.group
-    if quoted and strangers and who.payers:
-        flags.append("Quotes an invoice of another customer: " + ", ".join(sorted(book.names[c] for c in strangers)[:3]))
-    elif quoted and quoted[0].discount_bp and len(quoted) == 1 and quoted[0].open - line.amount == (quoted[0].amount * quoted[0].discount_bp + 5000) // 10000 and line.day > quoted[0].discount_until:
-        flags.append(f"Took the cash discount after it expired on {quoted[0].discount_until}")
-    if line.currency != line.booked_currency:
-        flags.append(_fx_note(book, line))
-
-    # 1. The payer told us what they are paying.
-    if quoted:
-        owners = {i.customer for i in quoted}
-        ident = who.weakest(owners)
-        res = fit(quoted, line, p.fee_tolerance)
-        if res:
-            out.append(Proposal(res[1], "ALL", res[0], ident, not refs.unresolved, ["Quotes " + ", ".join(i.number for i in quoted)]))
-        if not res or res[0] in ("PARTIAL", "OVER", "FEE"):    # do other open items of the same customer close the gap?
-            rest = [i for i in pool(owners) if i not in quoted]
-            gap = line.amount - sum(i.open for i in quoted)
-            sets, complete = exact_sets(rest, gap, line.day, max_size=3)
-            for s in sets[:3]:
-                rows = _rows(quoted + list(s), line)
-                if rows:
-                    out.append(Proposal(rows, "PLUS", "EXACT", ident, complete and len(sets) == 1,
-                                        ["Quotes " + ", ".join(i.number for i in quoted), "Closes exactly together with " + ", ".join(i.number for i in s)]))
-
-    # 2. No usable reference: the payer and the amount have to speak.
-    linked = who.payers | who.group
+    out = _by_reference(book, line, who, live, refs, quoted)
     if not quoted and refs.near:
-        near = [live[n] for n in sorted(refs.near) if live[n].open and live[n].customer in linked]
-        hits = [(i, r) for i in near if (r := fit([i], line, 0)) and r[0] in ("EXACT", "DISCOUNT")]
-        for i, r in hits:
-            out.append(Proposal(r[1], "TYPO", r[0], who.of(i.customer), len(hits) == 1, [f"Reference is one typo away from {i.number}"]))
-    if linked:
-        sets, complete = [], True
-        for c in sorted(who.payers) + sorted(who.group):       # a bundle never mixes customers without a reference
-            s, ok = exact_sets(pool({c}), line.amount, line.day)
-            sets += s
-            complete &= ok
-        for s in sets[:12]:
-            rows = _rows(list(s), line)
-            if rows and not any(set(q.items) == {i.id for i in s} for q in out):
-                f = "DISCOUNT" if any(r.writeoff for r in rows) else "EXACT"
-                out.append(Proposal(rows, "NONE", f, who.of(s[0].customer), complete and len(sets) == 1, ["Amount equals open items to the cent"]))
-        # Without an ID, make sure no sister company owes the same amount. CRM group links are
-        # often missing, so a shared family name is enough to ask a person.
-        for q in out:
-            if q.refs == "NONE":
-                owner = q.rows[0].customer
-                rivals = sorted({i.customer for i in live.values() if i.open == line.amount and i.customer != owner and book.matcher.related(line.name, i.customer)})
-                if rivals:
-                    q.unique = False
-                    q.why.append("Same amount is also open at " + ", ".join(book.names[c] for c in rivals[:2]))
-        # Identified customer, nothing fits: offer to park the cash on their account.
-        if len(who.payers) == 1:
-            c = next(iter(who.payers))
-            out.append(Proposal([Row(c, None, line.amount)], "NONE", "ON_ACCOUNT", who.of(c), True, ["Known payer, but no open item explains the amount"]))
-
-    # 3. Last resort: anybody with exactly this amount open. Only ever a hint for a person.
-    if not out:
-        same = [i for i in live.values() if i.open == line.amount]
-        for i in sorted(same, key=lambda i: (i.due, i.number))[:5]:
-            out.append(Proposal([Row(i.customer, i.id, i.open)], "NONE", "EXACT", UNKNOWN, len(same) == 1, [f"{len(same)} customer invoice(s) have exactly this amount open"]))
+        out += _by_typo(line, who, live, refs)
+    if who.payers:
+        out += _by_payer(book, line, who, live, known={frozenset(q.items) for q in out})
+    out = out or _by_amount(line, live)
 
     text = line.text.upper()
     for q in out:
@@ -259,6 +190,90 @@ def propose(book: Book, line: Line) -> tuple[list[Proposal], References, list[st
         q.matched_by = "ID" if q.refs != "NONE" else "MEMORY" if who.remembered({r.customer for r in q.rows}) else "ACCOUNT"
     out.sort(key=lambda q: (-q.score, len(q.items), [book.items[i].due for i in q.items], q.items))
     return out[:5], refs, flags
+
+
+def _warnings(book: Book, line: Line, who: Identity, live: dict[str, Item], refs: References, quoted: list[Item]) -> list[str]:
+    """Anything that contradicts the easy reading. One warning is enough for a red flag."""
+    out = []
+    if paid := [i.number for i in quoted if not i.open]:
+        out.append("Quotes " + ", ".join(paid) + ", which is already paid. Possible duplicate payment.")
+    if elsewhere := read_references(line.text, book.numbers[line.company] - set(live), set()).exact:
+        out.append("Quotes " + ", ".join(elsewhere) + ", which is not an open invoice in this currency and period")
+    if refs.unresolved:
+        out.append("Part of the reference could not be read: " + ", ".join(refs.unresolved))
+    still_open = [i for i in quoted if i.open]
+    strangers = {i.customer for i in still_open} - who.payers - who.group
+    if strangers and who.payers:
+        out.append("Quotes an invoice of another customer: " + ", ".join(sorted(book.names[c] for c in strangers)[:3]))
+    elif len(still_open) == 1:
+        i = still_open[0]
+        full_discount = (i.amount * i.discount_bp + 5000) // 10000
+        if i.discount_bp and i.open - line.amount == full_discount and line.day > i.discount_until:
+            out.append(f"Took the cash discount after it expired on {i.discount_until}")
+    if line.currency != line.booked_currency:
+        out.append(_fx_note(book, line))
+    return out
+
+
+def _by_reference(book: Book, line: Line, who: Identity, live: dict[str, Item], refs: References, quoted: list[Item]) -> list[Proposal]:
+    """The payer told us what they are paying."""
+    if not quoted:
+        return []
+    out, owners, numbers = [], {i.customer for i in quoted}, ", ".join(i.number for i in quoted)
+    identity = who.weakest(owners)
+    res = fit(quoted, line, book.policy.fee_tolerance)
+    if res:
+        out.append(Proposal(res[1], "ALL", res[0], identity, not refs.unresolved, ["Quotes " + numbers]))
+    if not res or res[0] in ("PARTIAL", "OVER", "FEE"):        # do other open items of the same customer close the gap?
+        rest = [i for i in _open_items(book, owners, live) if i not in quoted]
+        sets, complete = exact_sets(rest, line.amount - sum(i.open for i in quoted), line.day, max_size=3)
+        for s in sets[:3]:
+            if rows := _rows(quoted + list(s), line):
+                out.append(Proposal(rows, "PLUS", "EXACT", identity, complete and len(sets) == 1,
+                                    ["Quotes " + numbers, "Closes exactly together with " + ", ".join(i.number for i in s)]))
+    return out
+
+
+def _by_typo(line: Line, who: Identity, live: dict[str, Item], refs: References) -> list[Proposal]:
+    """The number is wrong by one keystroke, and payer and amount confirm which one was meant."""
+    near = [live[n] for n in sorted(refs.near) if live[n].open and live[n].customer in who.payers | who.group]
+    hits = [(i, r) for i in near if (r := fit([i], line, 0)) and r[0] in ("EXACT", "DISCOUNT")]
+    return [Proposal(r[1], "TYPO", r[0], who.of(i.customer), len(hits) == 1, [f"Reference is one typo away from {i.number}"]) for i, r in hits]
+
+
+def _by_payer(book: Book, line: Line, who: Identity, live: dict[str, Item], known: set[frozenset[str]]) -> list[Proposal]:
+    """No usable number: who paid, and how much, have to speak."""
+    out, sets, complete = [], [], True
+    for c in sorted(who.payers) + sorted(who.group):           # without a reference, a bundle never mixes customers
+        found, ok = exact_sets(_open_items(book, {c}, live), line.amount, line.day)
+        sets += found
+        complete &= ok
+    for s in sets[:12]:
+        rows = _rows(list(s), line)
+        if rows and frozenset(i.id for i in s) not in known:
+            kind = "DISCOUNT" if any(r.writeoff for r in rows) else "EXACT"
+            out.append(Proposal(rows, "NONE", kind, who.of(s[0].customer), complete and len(sets) == 1, ["Amount equals open items to the cent"]))
+    # Does a sister company owe the same amount? CRM group links are often missing,
+    # so a shared family name is enough to ask a person.
+    same_amount = {i.customer for i in live.values() if i.open == line.amount and book.matcher.related(line.name, i.customer)}
+    for q in out:
+        if rivals := sorted(same_amount - {q.rows[0].customer}):
+            q.unique = False
+            q.why.append("Same amount is also open at " + ", ".join(book.names[c] for c in rivals[:2]))
+    if len(who.payers) == 1:                                   # nothing fits? offer to park the cash on their account
+        c = next(iter(who.payers))
+        out.append(Proposal([Row(c, None, line.amount)], "NONE", "ON_ACCOUNT", who.of(c), True, ["Known payer, but no open item explains the amount"]))
+    return out
+
+
+def _by_amount(line: Line, live: dict[str, Item]) -> list[Proposal]:
+    """Last resort: anybody with exactly this amount open. Only ever a hint for a person."""
+    same = sorted((i for i in live.values() if i.open == line.amount), key=lambda i: (i.due, i.number))
+    return [Proposal([Row(i.customer, i.id, i.open)], "NONE", "EXACT", UNKNOWN, len(same) == 1, [f"{len(same)} customer invoice(s) have exactly this amount open"]) for i in same[:5]]
+
+
+def _open_items(book: Book, customers: set[str], live: dict[str, Item]) -> list[Item]:
+    return [i for c in sorted(customers) for i in book.by_customer[c] if i.open and i.number in live]
 
 
 def _rows(items: list[Item], line: Line) -> list[Row] | None:
