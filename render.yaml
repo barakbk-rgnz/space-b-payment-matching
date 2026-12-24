@@ -11,7 +11,7 @@ services:
     healthCheckPath: /healthz
     envVars:
       - { key: PYTHON_VERSION, value: 3.13.5 }
-      - { key: DATABASE_URL, sync: false }        # Neon, direct connection (host without "-pooler")
+      - { key: DATABASE_URL, sync: false }        # Neon connection string
       - { key: GUEST_KEY, generateValue: true }   # hand this to the person you demo to
       - { key: GUEST_NAME, value: Guest reviewer }
       - { key: PORT, value: 10000 }

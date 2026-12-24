@@ -26,7 +26,8 @@ def url() -> str:
     u = os.environ.get("DATABASE_URL")
     if not u:
         raise SystemExit("DATABASE_URL is not set. See .env.example")
-    return u
+    # We set search_path per session, which Neon's transaction pooler does not keep. Use its direct host.
+    return re.sub(r"-pooler(?=\.[\w.-]*neon\.tech)", "", u.strip())
 
 
 def schema_name() -> str:
