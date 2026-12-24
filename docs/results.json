@@ -1,0 +1,1338 @@
+{
+ "seeds": [
+  201,
+  210
+ ],
+ "studies": {
+  "Normal mix": {
+   "payments": 13200,
+   "green": 8629,
+   "green_rate": 0.6537,
+   "wrong_green": 0,
+   "first_suggestion_right": 0.8034,
+   "in_top_five": 0.9422,
+   "months": {
+    "2026-09": 0.6411,
+    "2026-10": 0.6664
+   },
+   "green_by": {
+    "ID": 7149,
+    "ACCOUNT": 1303,
+    "MEMORY": 177
+   },
+   "simple_scripts": {
+    "amount_only": {
+     "posted": 2750,
+     "wrong": 39
+    },
+    "quoted_number_and_amount": {
+     "posted": 5440,
+     "wrong": 111
+    }
+   },
+   "scenarios": {
+    "bank_fee_deducted": {
+     "payments": 489,
+     "green": 486,
+     "wrong": 0,
+     "first_right": 3,
+     "reviewed": 3
+    },
+    "batch_no_reference": {
+     "payments": 560,
+     "green": 144,
+     "wrong": 0,
+     "first_right": 340,
+     "reviewed": 416
+    },
+    "batch_with_references": {
+     "payments": 1073,
+     "green": 1043,
+     "wrong": 0,
+     "first_right": 30,
+     "reviewed": 30
+    },
+    "cash_discount": {
+     "payments": 601,
+     "green": 417,
+     "wrong": 0,
+     "first_right": 184,
+     "reviewed": 184
+    },
+    "clean_reference": {
+     "payments": 2876,
+     "green": 2860,
+     "wrong": 0,
+     "first_right": 16,
+     "reviewed": 16
+    },
+    "collector_pays_for_many": {
+     "payments": 179,
+     "green": 8,
+     "wrong": 0,
+     "first_right": 168,
+     "reviewed": 171
+    },
+    "credit_memo_netted": {
+     "payments": 448,
+     "green": 443,
+     "wrong": 0,
+     "first_right": 5,
+     "reviewed": 5
+    },
+    "duplicate_payment": {
+     "payments": 158,
+     "green": 0,
+     "wrong": 0,
+     "first_right": 152,
+     "reviewed": 158
+    },
+    "foreign_currency": {
+     "payments": 222,
+     "green": 0,
+     "wrong": 0,
+     "first_right": 222,
+     "reviewed": 222
+    },
+    "group_company_pays_no_reference": {
+     "payments": 419,
+     "green": 241,
+     "wrong": 0,
+     "first_right": 121,
+     "reviewed": 178
+    },
+    "group_company_pays_with_reference": {
+     "payments": 685,
+     "green": 654,
+     "wrong": 0,
+     "first_right": 29,
+     "reviewed": 31
+    },
+    "known_account_no_reference": {
+     "payments": 1380,
+     "green": 781,
+     "wrong": 0,
+     "first_right": 503,
+     "reviewed": 599
+    },
+    "new_account_no_reference": {
+     "payments": 470,
+     "green": 198,
+     "wrong": 0,
+     "first_right": 177,
+     "reviewed": 272
+    },
+    "new_account_with_reference": {
+     "payments": 536,
+     "green": 378,
+     "wrong": 0,
+     "first_right": 158,
+     "reviewed": 158
+    },
+    "not_a_customer": {
+     "payments": 436,
+     "green": 0,
+     "wrong": 0,
+     "first_right": 0,
+     "reviewed": 436
+    },
+    "overpayment": {
+     "payments": 207,
+     "green": 0,
+     "wrong": 0,
+     "first_right": 207,
+     "reviewed": 207
+    },
+    "partial_payment": {
+     "payments": 357,
+     "green": 0,
+     "wrong": 0,
+     "first_right": 357,
+     "reviewed": 357
+    },
+    "po_number_only": {
+     "payments": 462,
+     "green": 459,
+     "wrong": 0,
+     "first_right": 2,
+     "reviewed": 3
+    },
+    "prepayment": {
+     "payments": 237,
+     "green": 0,
+     "wrong": 0,
+     "first_right": 220,
+     "reviewed": 237
+    },
+    "product_name_only": {
+     "payments": 224,
+     "green": 116,
+     "wrong": 0,
+     "first_right": 60,
+     "reviewed": 108
+    },
+    "same_amount_many_customers": {
+     "payments": 374,
+     "green": 0,
+     "wrong": 0,
+     "first_right": 56,
+     "reviewed": 374
+    },
+    "typo_in_reference": {
+     "payments": 574,
+     "green": 401,
+     "wrong": 0,
+     "first_right": 105,
+     "reviewed": 173
+    },
+    "wrong_reference": {
+     "payments": 233,
+     "green": 0,
+     "wrong": 0,
+     "first_right": 207,
+     "reviewed": 233
+    }
+   }
+  },
+  "Hard mix": {
+   "payments": 13200,
+   "green": 7614,
+   "green_rate": 0.5768,
+   "wrong_green": 1,
+   "first_suggestion_right": 0.7957,
+   "in_top_five": 0.935,
+   "months": {
+    "2026-09": 0.5774,
+    "2026-10": 0.5762
+   },
+   "green_by": {
+    "ID": 6222,
+    "ACCOUNT": 1146,
+    "MEMORY": 246
+   },
+   "simple_scripts": {
+    "amount_only": {
+     "posted": 2504,
+     "wrong": 37
+    },
+    "quoted_number_and_amount": {
+     "posted": 4245,
+     "wrong": 138
+    }
+   },
+   "scenarios": {
+    "bank_fee_deducted": {
+     "payments": 662,
+     "green": 661,
+     "wrong": 0,
+     "first_right": 1,
+     "reviewed": 1
+    },
+    "batch_no_reference": {
+     "payments": 800,
+     "green": 186,
+     "wrong": 0,
+     "first_right": 497,
+     "reviewed": 614
+    },
+    "batch_with_references": {
+     "payments": 550,
+     "green": 533,
+     "wrong": 0,
+     "first_right": 17,
+     "reviewed": 17
+    },
+    "cash_discount": {
+     "payments": 864,
+     "green": 595,
+     "wrong": 0,
+     "first_right": 269,
+     "reviewed": 269
+    },
+    "clean_reference": {
+     "payments": 1305,
+     "green": 1303,
+     "wrong": 0,
+     "first_right": 2,
+     "reviewed": 2
+    },
+    "collector_pays_for_many": {
+     "payments": 266,
+     "green": 20,
+     "wrong": 0,
+     "first_right": 242,
+     "reviewed": 246
+    },
+    "credit_memo_netted": {
+     "payments": 482,
+     "green": 479,
+     "wrong": 0,
+     "first_right": 3,
+     "reviewed": 3
+    },
+    "duplicate_payment": {
+     "payments": 242,
+     "green": 0,
+     "wrong": 0,
+     "first_right": 229,
+     "reviewed": 242
+    },
+    "foreign_currency": {
+     "payments": 294,
+     "green": 0,
+     "wrong": 0,
+     "first_right": 294,
+     "reviewed": 294
+    },
+    "group_company_pays_no_reference": {
+     "payments": 656,
+     "green": 390,
+     "wrong": 1,
+     "first_right": 176,
+     "reviewed": 266
+    },
+    "group_company_pays_with_reference": {
+     "payments": 877,
+     "green": 846,
+     "wrong": 0,
+     "first_right": 29,
+     "reviewed": 31
+    },
+    "known_account_no_reference": {
+     "payments": 653,
+     "green": 374,
+     "wrong": 0,
+     "first_right": 227,
+     "reviewed": 279
+    },
+    "new_account_no_reference": {
+     "payments": 665,
+     "green": 245,
+     "wrong": 0,
+     "first_right": 279,
+     "reviewed": 420
+    },
+    "new_account_with_reference": {
+     "payments": 837,
+     "green": 555,
+     "wrong": 0,
+     "first_right": 282,
+     "reviewed": 282
+    },
+    "not_a_customer": {
+     "payments": 246,
+     "green": 0,
+     "wrong": 0,
+     "first_right": 0,
+     "reviewed": 246
+    },
+    "overpayment": {
+     "payments": 322,
+     "green": 0,
+     "wrong": 0,
+     "first_right": 322,
+     "reviewed": 322
+    },
+    "partial_payment": {
+     "payments": 468,
+     "green": 0,
+     "wrong": 0,
+     "first_right": 468,
+     "reviewed": 468
+    },
+    "po_number_only": {
+     "payments": 663,
+     "green": 650,
+     "wrong": 0,
+     "first_right": 12,
+     "reviewed": 13
+    },
+    "prepayment": {
+     "payments": 368,
+     "green": 0,
+     "wrong": 0,
+     "first_right": 344,
+     "reviewed": 368
+    },
+    "product_name_only": {
+     "payments": 352,
+     "green": 197,
+     "wrong": 0,
+     "first_right": 82,
+     "reviewed": 155
+    },
+    "same_amount_many_customers": {
+     "payments": 496,
+     "green": 0,
+     "wrong": 0,
+     "first_right": 65,
+     "reviewed": 496
+    },
+    "typo_in_reference": {
+     "payments": 817,
+     "green": 580,
+     "wrong": 0,
+     "first_right": 146,
+     "reviewed": 237
+    },
+    "wrong_reference": {
+     "payments": 315,
+     "green": 0,
+     "wrong": 0,
+     "first_right": 263,
+     "reviewed": 315
+    }
+   }
+  },
+  "Normal mix, memory off": {
+   "payments": 13200,
+   "green": 8307,
+   "green_rate": 0.6293,
+   "wrong_green": 0,
+   "first_suggestion_right": 0.7994,
+   "in_top_five": 0.9349,
+   "months": {
+    "2026-09": 0.6268,
+    "2026-10": 0.6318
+   },
+   "green_by": {
+    "ID": 6933,
+    "ACCOUNT": 1374,
+    "MEMORY": 0
+   },
+   "simple_scripts": {
+    "amount_only": {
+     "posted": 2750,
+     "wrong": 39
+    },
+    "quoted_number_and_amount": {
+     "posted": 5440,
+     "wrong": 111
+    }
+   },
+   "scenarios": {
+    "bank_fee_deducted": {
+     "payments": 489,
+     "green": 484,
+     "wrong": 0,
+     "first_right": 5,
+     "reviewed": 5
+    },
+    "batch_no_reference": {
+     "payments": 560,
+     "green": 119,
+     "wrong": 0,
+     "first_right": 364,
+     "reviewed": 441
+    },
+    "batch_with_references": {
+     "payments": 1073,
+     "green": 1042,
+     "wrong": 0,
+     "first_right": 31,
+     "reviewed": 31
+    },
+    "cash_discount": {
+     "payments": 601,
+     "green": 416,
+     "wrong": 0,
+     "first_right": 185,
+     "reviewed": 185
+    },
+    "clean_reference": {
+     "payments": 2876,
+     "green": 2854,
+     "wrong": 0,
+     "first_right": 22,
+     "reviewed": 22
+    },
+    "collector_pays_for_many": {
+     "payments": 179,
+     "green": 0,
+     "wrong": 0,
+     "first_right": 179,
+     "reviewed": 179
+    },
+    "credit_memo_netted": {
+     "payments": 448,
+     "green": 443,
+     "wrong": 0,
+     "first_right": 5,
+     "reviewed": 5
+    },
+    "duplicate_payment": {
+     "payments": 158,
+     "green": 0,
+     "wrong": 0,
+     "first_right": 157,
+     "reviewed": 158
+    },
+    "foreign_currency": {
+     "payments": 222,
+     "green": 0,
+     "wrong": 0,
+     "first_right": 222,
+     "reviewed": 222
+    },
+    "group_company_pays_no_reference": {
+     "payments": 419,
+     "green": 215,
+     "wrong": 0,
+     "first_right": 109,
+     "reviewed": 204
+    },
+    "group_company_pays_with_reference": {
+     "payments": 685,
+     "green": 570,
+     "wrong": 0,
+     "first_right": 108,
+     "reviewed": 115
+    },
+    "known_account_no_reference": {
+     "payments": 1380,
+     "green": 782,
+     "wrong": 0,
+     "first_right": 503,
+     "reviewed": 598
+    },
+    "new_account_no_reference": {
+     "payments": 470,
+     "green": 143,
+     "wrong": 0,
+     "first_right": 189,
+     "reviewed": 327
+    },
+    "new_account_with_reference": {
+     "payments": 536,
+     "green": 266,
+     "wrong": 0,
+     "first_right": 270,
+     "reviewed": 270
+    },
+    "not_a_customer": {
+     "payments": 436,
+     "green": 0,
+     "wrong": 0,
+     "first_right": 0,
+     "reviewed": 436
+    },
+    "overpayment": {
+     "payments": 207,
+     "green": 0,
+     "wrong": 0,
+     "first_right": 207,
+     "reviewed": 207
+    },
+    "partial_payment": {
+     "payments": 357,
+     "green": 0,
+     "wrong": 0,
+     "first_right": 357,
+     "reviewed": 357
+    },
+    "po_number_only": {
+     "payments": 462,
+     "green": 459,
+     "wrong": 0,
+     "first_right": 2,
+     "reviewed": 3
+    },
+    "prepayment": {
+     "payments": 237,
+     "green": 0,
+     "wrong": 0,
+     "first_right": 232,
+     "reviewed": 237
+    },
+    "product_name_only": {
+     "payments": 224,
+     "green": 115,
+     "wrong": 0,
+     "first_right": 60,
+     "reviewed": 109
+    },
+    "same_amount_many_customers": {
+     "payments": 374,
+     "green": 0,
+     "wrong": 0,
+     "first_right": 56,
+     "reviewed": 374
+    },
+    "typo_in_reference": {
+     "payments": 574,
+     "green": 399,
+     "wrong": 0,
+     "first_right": 105,
+     "reviewed": 175
+    },
+    "wrong_reference": {
+     "payments": 233,
+     "green": 0,
+     "wrong": 0,
+     "first_right": 195,
+     "reviewed": 233
+    }
+   }
+  },
+  "Hard mix, memory off": {
+   "payments": 13200,
+   "green": 7183,
+   "green_rate": 0.5442,
+   "wrong_green": 2,
+   "first_suggestion_right": 0.7924,
+   "in_top_five": 0.9274,
+   "months": {
+    "2026-09": 0.5514,
+    "2026-10": 0.537
+   },
+   "green_by": {
+    "ID": 5949,
+    "ACCOUNT": 1234,
+    "MEMORY": 0
+   },
+   "simple_scripts": {
+    "amount_only": {
+     "posted": 2504,
+     "wrong": 37
+    },
+    "quoted_number_and_amount": {
+     "posted": 4245,
+     "wrong": 138
+    }
+   },
+   "scenarios": {
+    "bank_fee_deducted": {
+     "payments": 662,
+     "green": 659,
+     "wrong": 0,
+     "first_right": 3,
+     "reviewed": 3
+    },
+    "batch_no_reference": {
+     "payments": 800,
+     "green": 149,
+     "wrong": 0,
+     "first_right": 532,
+     "reviewed": 651
+    },
+    "batch_with_references": {
+     "payments": 550,
+     "green": 532,
+     "wrong": 0,
+     "first_right": 18,
+     "reviewed": 18
+    },
+    "cash_discount": {
+     "payments": 864,
+     "green": 595,
+     "wrong": 0,
+     "first_right": 269,
+     "reviewed": 269
+    },
+    "clean_reference": {
+     "payments": 1305,
+     "green": 1300,
+     "wrong": 0,
+     "first_right": 5,
+     "reviewed": 5
+    },
+    "collector_pays_for_many": {
+     "payments": 266,
+     "green": 0,
+     "wrong": 0,
+     "first_right": 266,
+     "reviewed": 266
+    },
+    "credit_memo_netted": {
+     "payments": 482,
+     "green": 479,
+     "wrong": 0,
+     "first_right": 3,
+     "reviewed": 3
+    },
+    "duplicate_payment": {
+     "payments": 242,
+     "green": 0,
+     "wrong": 0,
+     "first_right": 242,
+     "reviewed": 242
+    },
+    "foreign_currency": {
+     "payments": 294,
+     "green": 0,
+     "wrong": 0,
+     "first_right": 294,
+     "reviewed": 294
+    },
+    "group_company_pays_no_reference": {
+     "payments": 656,
+     "green": 343,
+     "wrong": 2,
+     "first_right": 152,
+     "reviewed": 313
+    },
+    "group_company_pays_with_reference": {
+     "payments": 877,
+     "green": 748,
+     "wrong": 0,
+     "first_right": 123,
+     "reviewed": 129
+    },
+    "known_account_no_reference": {
+     "payments": 653,
+     "green": 375,
+     "wrong": 0,
+     "first_right": 226,
+     "reviewed": 278
+    },
+    "new_account_no_reference": {
+     "payments": 665,
+     "green": 170,
+     "wrong": 0,
+     "first_right": 305,
+     "reviewed": 495
+    },
+    "new_account_with_reference": {
+     "payments": 837,
+     "green": 407,
+     "wrong": 0,
+     "first_right": 430,
+     "reviewed": 430
+    },
+    "not_a_customer": {
+     "payments": 246,
+     "green": 0,
+     "wrong": 0,
+     "first_right": 0,
+     "reviewed": 246
+    },
+    "overpayment": {
+     "payments": 322,
+     "green": 0,
+     "wrong": 0,
+     "first_right": 322,
+     "reviewed": 322
+    },
+    "partial_payment": {
+     "payments": 468,
+     "green": 0,
+     "wrong": 0,
+     "first_right": 468,
+     "reviewed": 468
+    },
+    "po_number_only": {
+     "payments": 663,
+     "green": 650,
+     "wrong": 0,
+     "first_right": 12,
+     "reviewed": 13
+    },
+    "prepayment": {
+     "payments": 368,
+     "green": 0,
+     "wrong": 0,
+     "first_right": 363,
+     "reviewed": 368
+    },
+    "product_name_only": {
+     "payments": 352,
+     "green": 197,
+     "wrong": 0,
+     "first_right": 81,
+     "reviewed": 155
+    },
+    "same_amount_many_customers": {
+     "payments": 496,
+     "green": 0,
+     "wrong": 0,
+     "first_right": 65,
+     "reviewed": 496
+    },
+    "typo_in_reference": {
+     "payments": 817,
+     "green": 579,
+     "wrong": 0,
+     "first_right": 141,
+     "reviewed": 238
+    },
+    "wrong_reference": {
+     "payments": 315,
+     "green": 0,
+     "wrong": 0,
+     "first_right": 253,
+     "reviewed": 315
+    }
+   }
+  },
+  "Hard mix, no CRM": {
+   "payments": 13200,
+   "green": 7383,
+   "green_rate": 0.5593,
+   "wrong_green": 3,
+   "first_suggestion_right": 0.7891,
+   "in_top_five": 0.9232,
+   "months": {
+    "2026-09": 0.5492,
+    "2026-10": 0.5694
+   },
+   "green_by": {
+    "ID": 6036,
+    "ACCOUNT": 1081,
+    "MEMORY": 266
+   },
+   "simple_scripts": {
+    "amount_only": {
+     "posted": 2504,
+     "wrong": 37
+    },
+    "quoted_number_and_amount": {
+     "posted": 4245,
+     "wrong": 138
+    }
+   },
+   "scenarios": {
+    "bank_fee_deducted": {
+     "payments": 662,
+     "green": 657,
+     "wrong": 0,
+     "first_right": 5,
+     "reviewed": 5
+    },
+    "batch_no_reference": {
+     "payments": 800,
+     "green": 189,
+     "wrong": 0,
+     "first_right": 494,
+     "reviewed": 611
+    },
+    "batch_with_references": {
+     "payments": 550,
+     "green": 532,
+     "wrong": 0,
+     "first_right": 18,
+     "reviewed": 18
+    },
+    "cash_discount": {
+     "payments": 864,
+     "green": 594,
+     "wrong": 0,
+     "first_right": 270,
+     "reviewed": 270
+    },
+    "clean_reference": {
+     "payments": 1305,
+     "green": 1299,
+     "wrong": 0,
+     "first_right": 6,
+     "reviewed": 6
+    },
+    "collector_pays_for_many": {
+     "payments": 266,
+     "green": 15,
+     "wrong": 0,
+     "first_right": 246,
+     "reviewed": 251
+    },
+    "credit_memo_netted": {
+     "payments": 482,
+     "green": 478,
+     "wrong": 0,
+     "first_right": 4,
+     "reviewed": 4
+    },
+    "duplicate_payment": {
+     "payments": 242,
+     "green": 0,
+     "wrong": 0,
+     "first_right": 221,
+     "reviewed": 242
+    },
+    "foreign_currency": {
+     "payments": 294,
+     "green": 0,
+     "wrong": 0,
+     "first_right": 294,
+     "reviewed": 294
+    },
+    "group_company_pays_no_reference": {
+     "payments": 656,
+     "green": 353,
+     "wrong": 3,
+     "first_right": 177,
+     "reviewed": 303
+    },
+    "group_company_pays_with_reference": {
+     "payments": 877,
+     "green": 732,
+     "wrong": 0,
+     "first_right": 129,
+     "reviewed": 145
+    },
+    "known_account_no_reference": {
+     "payments": 653,
+     "green": 376,
+     "wrong": 0,
+     "first_right": 224,
+     "reviewed": 277
+    },
+    "new_account_no_reference": {
+     "payments": 665,
+     "green": 232,
+     "wrong": 0,
+     "first_right": 276,
+     "reviewed": 433
+    },
+    "new_account_with_reference": {
+     "payments": 837,
+     "green": 505,
+     "wrong": 0,
+     "first_right": 332,
+     "reviewed": 332
+    },
+    "not_a_customer": {
+     "payments": 246,
+     "green": 0,
+     "wrong": 0,
+     "first_right": 0,
+     "reviewed": 246
+    },
+    "overpayment": {
+     "payments": 322,
+     "green": 0,
+     "wrong": 0,
+     "first_right": 322,
+     "reviewed": 322
+    },
+    "partial_payment": {
+     "payments": 468,
+     "green": 0,
+     "wrong": 0,
+     "first_right": 468,
+     "reviewed": 468
+    },
+    "po_number_only": {
+     "payments": 663,
+     "green": 646,
+     "wrong": 0,
+     "first_right": 16,
+     "reviewed": 17
+    },
+    "prepayment": {
+     "payments": 368,
+     "green": 0,
+     "wrong": 0,
+     "first_right": 340,
+     "reviewed": 368
+    },
+    "product_name_only": {
+     "payments": 352,
+     "green": 197,
+     "wrong": 0,
+     "first_right": 77,
+     "reviewed": 155
+    },
+    "same_amount_many_customers": {
+     "payments": 496,
+     "green": 0,
+     "wrong": 0,
+     "first_right": 65,
+     "reviewed": 496
+    },
+    "typo_in_reference": {
+     "payments": 817,
+     "green": 578,
+     "wrong": 0,
+     "first_right": 149,
+     "reviewed": 239
+    },
+    "wrong_reference": {
+     "payments": 315,
+     "green": 0,
+     "wrong": 0,
+     "first_right": 263,
+     "reviewed": 315
+    }
+   }
+  },
+  "Hard mix, payer check off": {
+   "payments": 13200,
+   "green": 8176,
+   "green_rate": 0.6194,
+   "wrong_green": 2,
+   "first_suggestion_right": 0.7667,
+   "in_top_five": 0.9238,
+   "months": {
+    "2026-09": 0.6189,
+    "2026-10": 0.6198
+   },
+   "green_by": {
+    "ID": 6709,
+    "ACCOUNT": 1260,
+    "MEMORY": 207
+   },
+   "simple_scripts": {
+    "amount_only": {
+     "posted": 2503,
+     "wrong": 37
+    },
+    "quoted_number_and_amount": {
+     "posted": 4245,
+     "wrong": 138
+    }
+   },
+   "scenarios": {
+    "bank_fee_deducted": {
+     "payments": 662,
+     "green": 662,
+     "wrong": 0,
+     "first_right": 0,
+     "reviewed": 0
+    },
+    "batch_no_reference": {
+     "payments": 800,
+     "green": 206,
+     "wrong": 0,
+     "first_right": 477,
+     "reviewed": 594
+    },
+    "batch_with_references": {
+     "payments": 550,
+     "green": 536,
+     "wrong": 0,
+     "first_right": 14,
+     "reviewed": 14
+    },
+    "cash_discount": {
+     "payments": 864,
+     "green": 595,
+     "wrong": 0,
+     "first_right": 269,
+     "reviewed": 269
+    },
+    "clean_reference": {
+     "payments": 1305,
+     "green": 1305,
+     "wrong": 0,
+     "first_right": 0,
+     "reviewed": 0
+    },
+    "collector_pays_for_many": {
+     "payments": 266,
+     "green": 214,
+     "wrong": 0,
+     "first_right": 50,
+     "reviewed": 52
+    },
+    "credit_memo_netted": {
+     "payments": 482,
+     "green": 480,
+     "wrong": 0,
+     "first_right": 2,
+     "reviewed": 2
+    },
+    "duplicate_payment": {
+     "payments": 242,
+     "green": 0,
+     "wrong": 0,
+     "first_right": 229,
+     "reviewed": 242
+    },
+    "foreign_currency": {
+     "payments": 294,
+     "green": 0,
+     "wrong": 0,
+     "first_right": 294,
+     "reviewed": 294
+    },
+    "group_company_pays_no_reference": {
+     "payments": 656,
+     "green": 390,
+     "wrong": 1,
+     "first_right": 175,
+     "reviewed": 266
+    },
+    "group_company_pays_with_reference": {
+     "payments": 877,
+     "green": 847,
+     "wrong": 0,
+     "first_right": 28,
+     "reviewed": 30
+    },
+    "known_account_no_reference": {
+     "payments": 653,
+     "green": 374,
+     "wrong": 0,
+     "first_right": 228,
+     "reviewed": 279
+    },
+    "new_account_no_reference": {
+     "payments": 665,
+     "green": 299,
+     "wrong": 0,
+     "first_right": 202,
+     "reviewed": 366
+    },
+    "new_account_with_reference": {
+     "payments": 837,
+     "green": 837,
+     "wrong": 0,
+     "first_right": 0,
+     "reviewed": 0
+    },
+    "not_a_customer": {
+     "payments": 246,
+     "green": 1,
+     "wrong": 1,
+     "first_right": 0,
+     "reviewed": 245
+    },
+    "overpayment": {
+     "payments": 322,
+     "green": 0,
+     "wrong": 0,
+     "first_right": 322,
+     "reviewed": 322
+    },
+    "partial_payment": {
+     "payments": 468,
+     "green": 0,
+     "wrong": 0,
+     "first_right": 468,
+     "reviewed": 468
+    },
+    "po_number_only": {
+     "payments": 663,
+     "green": 653,
+     "wrong": 0,
+     "first_right": 9,
+     "reviewed": 10
+    },
+    "prepayment": {
+     "payments": 368,
+     "green": 0,
+     "wrong": 0,
+     "first_right": 343,
+     "reviewed": 368
+    },
+    "product_name_only": {
+     "payments": 352,
+     "green": 197,
+     "wrong": 0,
+     "first_right": 81,
+     "reviewed": 155
+    },
+    "same_amount_many_customers": {
+     "payments": 496,
+     "green": 0,
+     "wrong": 0,
+     "first_right": 66,
+     "reviewed": 496
+    },
+    "typo_in_reference": {
+     "payments": 817,
+     "green": 580,
+     "wrong": 0,
+     "first_right": 144,
+     "reviewed": 237
+    },
+    "wrong_reference": {
+     "payments": 315,
+     "green": 0,
+     "wrong": 0,
+     "first_right": 263,
+     "reviewed": 315
+    }
+   }
+  },
+  "Hard mix, uniqueness check off": {
+   "payments": 13200,
+   "green": 8416,
+   "green_rate": 0.6376,
+   "wrong_green": 346,
+   "first_suggestion_right": 0.7926,
+   "in_top_five": 0.8991,
+   "months": {
+    "2026-09": 0.6438,
+    "2026-10": 0.6314
+   },
+   "green_by": {
+    "ID": 6115,
+    "ACCOUNT": 1845,
+    "MEMORY": 456
+   },
+   "simple_scripts": {
+    "amount_only": {
+     "posted": 2491,
+     "wrong": 45
+    },
+    "quoted_number_and_amount": {
+     "posted": 4164,
+     "wrong": 136
+    }
+   },
+   "scenarios": {
+    "bank_fee_deducted": {
+     "payments": 662,
+     "green": 652,
+     "wrong": 0,
+     "first_right": 2,
+     "reviewed": 10
+    },
+    "batch_no_reference": {
+     "payments": 800,
+     "green": 521,
+     "wrong": 88,
+     "first_right": 220,
+     "reviewed": 279
+    },
+    "batch_with_references": {
+     "payments": 550,
+     "green": 510,
+     "wrong": 0,
+     "first_right": 18,
+     "reviewed": 40
+    },
+    "cash_discount": {
+     "payments": 864,
+     "green": 595,
+     "wrong": 0,
+     "first_right": 264,
+     "reviewed": 269
+    },
+    "clean_reference": {
+     "payments": 1305,
+     "green": 1277,
+     "wrong": 0,
+     "first_right": 3,
+     "reviewed": 28
+    },
+    "collector_pays_for_many": {
+     "payments": 266,
+     "green": 15,
+     "wrong": 0,
+     "first_right": 230,
+     "reviewed": 251
+    },
+    "credit_memo_netted": {
+     "payments": 482,
+     "green": 475,
+     "wrong": 0,
+     "first_right": 3,
+     "reviewed": 7
+    },
+    "duplicate_payment": {
+     "payments": 242,
+     "green": 0,
+     "wrong": 0,
+     "first_right": 240,
+     "reviewed": 242
+    },
+    "foreign_currency": {
+     "payments": 294,
+     "green": 0,
+     "wrong": 0,
+     "first_right": 294,
+     "reviewed": 294
+    },
+    "group_company_pays_no_reference": {
+     "payments": 656,
+     "green": 630,
+     "wrong": 94,
+     "first_right": 3,
+     "reviewed": 26
+    },
+    "group_company_pays_with_reference": {
+     "payments": 877,
+     "green": 831,
+     "wrong": 0,
+     "first_right": 33,
+     "reviewed": 46
+    },
+    "known_account_no_reference": {
+     "payments": 653,
+     "green": 648,
+     "wrong": 64,
+     "first_right": 2,
+     "reviewed": 5
+    },
+    "new_account_no_reference": {
+     "payments": 665,
+     "green": 191,
+     "wrong": 22,
+     "first_right": 346,
+     "reviewed": 474
+    },
+    "new_account_with_reference": {
+     "payments": 837,
+     "green": 545,
+     "wrong": 0,
+     "first_right": 282,
+     "reviewed": 292
+    },
+    "not_a_customer": {
+     "payments": 246,
+     "green": 0,
+     "wrong": 0,
+     "first_right": 0,
+     "reviewed": 246
+    },
+    "overpayment": {
+     "payments": 322,
+     "green": 0,
+     "wrong": 0,
+     "first_right": 317,
+     "reviewed": 322
+    },
+    "partial_payment": {
+     "payments": 468,
+     "green": 0,
+     "wrong": 0,
+     "first_right": 460,
+     "reviewed": 468
+    },
+    "po_number_only": {
+     "payments": 663,
+     "green": 646,
+     "wrong": 0,
+     "first_right": 12,
+     "reviewed": 17
+    },
+    "prepayment": {
+     "payments": 368,
+     "green": 0,
+     "wrong": 0,
+     "first_right": 361,
+     "reviewed": 368
+    },
+    "product_name_only": {
+     "payments": 352,
+     "green": 302,
+     "wrong": 69,
+     "first_right": 40,
+     "reviewed": 50
+    },
+    "same_amount_many_customers": {
+     "payments": 496,
+     "green": 0,
+     "wrong": 0,
+     "first_right": 62,
+     "reviewed": 496
+    },
+    "typo_in_reference": {
+     "payments": 817,
+     "green": 578,
+     "wrong": 9,
+     "first_right": 145,
+     "reviewed": 239
+    },
+    "wrong_reference": {
+     "payments": 315,
+     "green": 0,
+     "wrong": 0,
+     "first_right": 260,
+     "reviewed": 315
+    }
+   }
+  }
+ }
+}
