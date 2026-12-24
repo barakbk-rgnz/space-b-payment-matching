@@ -109,8 +109,8 @@ async def _headers(request: Request, call_next):
 
 # ---------------------------------------------------------------- home page
 @app.get("/healthz", tags=["service"])
-def health(c: Con):
-    c.execute("SELECT 1")
+def health():
+    """Only says the server is up. It must not touch the database: Render asks every few seconds, which would keep Neon awake all day."""
     return {"ok": True}
 
 
@@ -255,7 +255,8 @@ def _push_later(line_id: str) -> None:
         return
     c = db.connect()
     try:
-        sap_clearing.push(c, settings.sap(), only=line_id)
+        for _ in range(2):                                # the second pass settles a lost answer straight away
+            sap_clearing.push(c, settings.sap(), only=line_id)
     finally:
         c.close()
 

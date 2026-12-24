@@ -197,7 +197,7 @@ def create_app(data: Path, chaos: bool = True, sap_page: int = 200, sf_page: int
             touched.append((inv, not part))
         if total != receipt["amount"]:
             return f"Balance in transaction currency {ccy} {(receipt['amount'] - total) / 100:.2f} is too large for automatic correction (FDC_POSTING_001 004)"
-        doc = f"{1400000001 + len(app.state.booked)}"
+        doc = "14" + receipt["AccountingDocument"][2:]       # one number per receipt, also after a restart
         receipt["ClearingAccountingDocument"] = doc
         for inv, full in touched:
             inv["cleared"] = doc if full else None
